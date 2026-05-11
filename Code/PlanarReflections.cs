@@ -528,7 +528,10 @@ namespace SiestaGames.PlanarReflections
             Vector2Int res = ReflectionResolution(width, height, UniversalRenderPipeline.asset.renderScale);
             if (reflectionTexture != null && (res.x != reflectionTexture.width || res.y != reflectionTexture.height))
             {
-                Debug.LogFormat("Releasing planar reflection render textures because resolution changed: {0}x{1} (old {2}x{3})", res.x, res.y, reflectionTexture.width, reflectionTexture.height);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (Application.isPlaying)
+                    Debug.LogFormat("Releasing planar reflection render textures because resolution changed: {0}x{1} (old {2}x{3})", res.x, res.y, reflectionTexture.width, reflectionTexture.height);
+#endif
                 //RenderTexture.ReleaseTemporary(reflectionTexture);
                 reflectionTexture.DiscardContents();
                 reflectionTexture.Release();
@@ -545,7 +548,10 @@ namespace SiestaGames.PlanarReflections
 
             if (reflectionTexture == null)
             {
-                Debug.LogFormat("Creating new planar reflection render textures: {0}x{1}", res.x, res.y);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (Application.isPlaying)
+                    Debug.LogFormat("Creating new planar reflection render textures: {0}x{1}", res.x, res.y);
+#endif
 
                 //reflectionTexture = RenderTexture.GetTemporary(res.x, res.y, 16,
                 //    GraphicsFormatUtility.GetGraphicsFormat(hdrFormat, true));
@@ -553,7 +559,10 @@ namespace SiestaGames.PlanarReflections
                 RenderTextureFormat hdrFormat = useHdr10 ? RenderTextureFormat.RGB111110Float : RenderTextureFormat.DefaultHDR;
                 GraphicsFormat graphicsFormat = GraphicsFormatUtility.GetGraphicsFormat(hdrFormat, true);
                 GraphicsFormat depthStencilFormat = GraphicsFormatUtility.GetDepthStencilFormat(16);
-                Debug.LogFormat("Planar Reflection RT formats: Graphics = {0}, DepthStencil = {1}", graphicsFormat, depthStencilFormat);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (Application.isPlaying)
+                    Debug.LogFormat("Planar Reflection RT formats: Graphics = {0}, DepthStencil = {1}", graphicsFormat, depthStencilFormat);
+#endif
 
                 reflectionTexture = new RenderTexture(res.x, res.y, graphicsFormat, depthStencilFormat, 0);
                 reflectionTexture.name = "Planar Reflection RT";
